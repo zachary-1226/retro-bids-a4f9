@@ -1,0 +1,57 @@
+{% extends "auction/base.html" %}
+
+{% block content %}
+<h2 class="mb-4">{{ title }}</h2>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="mb-3">
+                <label class="form-label">拍品名称</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">拍品分类</label>
+                {{ form.category }}
+                {% if form.category.errors %}
+                    <div class="text-danger small mt-1">{{ form.category.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">起拍价格 (HUF)</label>
+                {{ form.starting_price }}
+                {% if form.starting_price.errors %}
+                    <div class="text-danger small mt-1">{{ form.starting_price.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">拍卖展示时间</label>
+                {{ form.auction_time }}
+                {% if form.auction_time.errors %}
+                    <div class="text-danger small mt-1">{{ form.auction_time.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">拍品图片</label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <div class="text-danger small mt-1">{{ form.image.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">保存拍品</button>
+            <a href="{% url 'manage_items' %}" class="btn btn-secondary ms-2">取消</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

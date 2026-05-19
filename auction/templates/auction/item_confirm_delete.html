@@ -1,0 +1,19 @@
+{% extends "auction/base.html" %}
+
+{% block content %}
+<h2 class="mb-4">删除拍品</h2>
+
+<p>您确定要永久删除这件拍品吗？此操作无法撤销。</p>
+
+<ul>
+    <li><strong>拍品名称：</strong> {{ item.name }}</li>
+    <li><strong>拍品分类：</strong> {{ item.get_category_display }}</li>
+    <li><strong>起拍价格：</strong> {{ item.starting_price }} HUF</li>
+</ul>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">确认删除</button>
+    <a href="{% url 'manage_items' %}" class="btn btn-secondary ms-2">取消</a>
+</form>
+{% endblock %}

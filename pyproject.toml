@@ -1,0 +1,19 @@
+[project]
+name = "retro-bids"
+version = "1.0.0"
+description = "A modern online antiques auction platform."
+authors = [
+    { name = "Zachary", email = "zachary@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.0",
+    "Pillow>=10.0.0",
+]
+
+[scripts]
+start = "python run_auction.py runserver"
+
+[tool.run]
+command = "python run_auction.py runserver"

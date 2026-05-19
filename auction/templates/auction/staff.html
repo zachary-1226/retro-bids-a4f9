@@ -1,0 +1,87 @@
+{% extends "auction/base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-3">我们的团队</h2>
+    <p>
+        我们的团队由经验丰富的行业专家组成，他们在艺术品、珠宝和瓷器领域拥有深厚的专业知识和高度的敬业精神，致力于确保每一次拍卖顺利、安全、透明地进行。
+    </p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/anna.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto" alt="安娜">
+            <h5 class="card-title mb-1">安娜 (Anna)</h5>
+            <h6 class="card-subtitle text-muted mb-2">拍卖总监</h6>
+            <p class="card-text">
+                拥有超过 15 年的艺术品市场经验，主要负责拍卖的统筹组织、出价监督以及重要大客户的联络与维护。
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/bela.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto" alt="贝拉">
+            <h5 class="card-title mb-1">贝拉 (Bela)</h5>
+            <h6 class="card-subtitle text-muted mb-2">艺术史学家</h6>
+            <p class="card-text">
+                专注于经典绘画和版画的研究专家，负责检验每件拍品的真实性、历史背景、创作年代和艺术价值。
+            </p>
+        </div>
+    </div>
+
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/csilla.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto"
+                alt="奇拉">
+            <h5 class="card-title mb-1">奇拉 (Csilla)</h5>
+            <h6 class="card-subtitle text-muted mb-2">高级估值师</h6>
+            <p class="card-text">
+                精通古董珠宝和罕见手绘瓷器的鉴定，核心职责是精确评估拍品市场参考价值并制定起拍价。
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/gergely.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto"
+                alt="格格里">
+            <h5 class="card-title mb-1">格格里 (Gergely)</h5>
+            <h6 class="card-subtitle text-muted mb-2">在线拍卖协调员</h6>
+            <p class="card-text">
+                负责在线拍卖平台的技术日常运维、在线竞价系统的实时管理，以及日常客户技术咨询的解答。
+            </p>
+        </div>
+    </div>
+
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/eszter.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto"
+                alt="艾丝特">
+            <h5 class="card-title mb-1">艾丝特 (Eszter)</h5>
+            <h6 class="card-subtitle text-muted mb-2">客户服务关系经理</h6>
+            <p class="card-text">
+                全程协助参与注册的买家和卖家，提供关于拍卖条款的详细咨询，确保从拍品委托到成功交收的完整体验。
+            </p>
+        </div>
+    </div>
+
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center p-3">
+            <img src="{% static 'auction/staff/tamas.jpg' %}" class="rounded-circle mb-3 staff-photo mx-auto" alt="塔玛斯">
+            <h5 class="card-title mb-1">塔玛斯 (Tamas)</h5>
+            <h6 class="card-subtitle text-muted mb-2">仓储与物流主管</h6>
+            <p class="card-text">
+                全面负责艺术品的收寄交接、恒温安全仓储和保价运输物流，保障珍贵藏品完好无损地送到买家手中。
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "auction/base.html" %}
+
+{% block content %}
+<h2 class="mb-4">拍品数据管理</h2>
+
+<p>
+    <a href="{% url 'create_item' %}" class="btn btn-success mb-3">添加新拍品</a>
+</p>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>拍品名称</th>
+            <th>拍品分类</th>
+            <th>起拍价格 (HUF)</th>
+            <th>拍卖展示时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.get_category_display }}</td>
+            <td>{{ item.starting_price }}</td>
+            <td>{{ item.auction_time }}</td>
+            <td>
+                <a href="{% url 'edit_item' item.id %}" class="btn btn-sm btn-primary">编辑</a>
+                <a href="{% url 'delete_item' item.id %}" class="btn btn-sm btn-danger">删除</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center text-muted">暂无拍品数据。</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

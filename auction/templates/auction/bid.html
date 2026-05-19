@@ -1,0 +1,74 @@
+{% extends "auction/base.html" %}
+
+{% block content %}
+<h2 class="mb-4">参与出价 – {{ item.name }}</h2>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card mb-3">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text mb-1">
+                    <strong>拍品分类：</strong> {{ item.get_category_display }}
+                </p>
+                <p class="card-text mb-1">
+                    <strong>起拍价格：</strong> {{ item.starting_price }} HUF
+                </p>
+                <p class="card-text mb-1">
+                    <strong>当前价格：</strong>
+                    {% if item.current_price %}
+                        {{ item.current_price }} HUF
+                    {% else %}
+                        {{ item.starting_price }} HUF
+                    {% endif %}
+                </p>
+                <p class="card-text mb-1">
+                    <strong>拍卖展示时间：</strong> {{ item.auction_time }}
+                </p>
+                {% if item.winner %}
+                    <p class="card-text">
+                        <strong>当前领先竞买人：</strong> {{ item.winner.username }}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <h4>我要出价</h4>
+
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                请修正以下出价错误。
+            </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">
+                    竞拍出价 (HUF) – 必须大于
+                    {% if current_price %}
+                        {{ current_price }}
+                    {% else %}
+                        {{ item.starting_price }}
+                    {% endif %}
+                </label>
+                {{ form.amount }}
+                {% if form.amount.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ form.amount.errors.0 }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">提交出价</button>
+            <a href="{% url 'items' %}" class="btn btn-secondary ms-2">取消</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

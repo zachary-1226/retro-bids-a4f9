@@ -1,0 +1,124 @@
+{% extends "auction/base.html" %}
+
+{% block content %}
+<h2 class="mb-4">拍卖展示的艺术拍品</h2>
+
+{% if page_obj %}
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>拍品名称</th>
+                <th>拍品分类</th>
+                <th>起拍价格 (HUF)</th>
+                <th>拍卖展示时间</th>
+                <th>拍品图片</th>
+                <th>当前拍卖操作 / 状态</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in page_obj %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.get_category_display }}</td>
+                <td>{{ item.starting_price }}</td>
+                <td>{{ item.auction_time }}</td>
+                <td>
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" style="width: 120px; height: auto; border-radius: 6px;"
+                        alt="{{ item.name }}">
+                    {% else %}
+                    <span class="text-muted">无图片</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {# 拍卖师：拍卖管理 #}
+                    {% if is_auctioneer %}
+                    {% if item.is_active %}
+                    <a href="{% url 'stop_auction' item.id %}" class="btn btn-danger btn-sm mb-1">
+                        停止拍卖
+                    </a>
+                    {% elif item.is_closed %}
+                    {% if item.winner and item.current_price %}
+                    <div class="small">
+                        <strong>已售出:</strong> {{ item.winner.username }}<br>
+                        <strong>最终价:</strong> {{ item.current_price }} HUF
+                    </div>
+                    {% else %}
+                    <span class="text-muted small">拍卖已结束 (无有效出价)</span>
+                    {% endif %}
+                    {% else %}
+                    {# 尚未启动拍卖 - 启动按钮 #}
+                    <a href="{% url 'start_auction' item.id %}" class="btn btn-success btn-sm mb-1">
+                        启动拍卖
+                    </a>
+                    {% endif %}
+
+                    {# 普通登录用户 #}
+                    {% else %}
+                    {% if user.is_authenticated %}
+                    {% if item.is_active %}
+                    <a href="{% url 'bid' item.id %}" class="btn btn-primary btn-sm">
+                        我要出价
+                    </a>
+                    {% elif item.is_closed %}
+                    {% if item.winner and item.current_price %}
+                    <div class="small">
+                        <strong>已售出:</strong> {{ item.winner.username }}<br>
+                        <strong>成交价:</strong> {{ item.current_price }} HUF
+                    </div>
+                    {% else %}
+                    <span class="text-muted small">拍卖已结束</span>
+                    {% endif %}
+                    {% else %}
+                    <span class="text-muted small">拍卖尚未开启</span>
+                    {% endif %}
+                    {% else %}
+                    {% if item.is_active %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-sm">
+                        请登录后出价
+                    </a>
+                    {% elif item.is_closed %}
+                    <span class="text-muted small">
+                        拍卖已结束 (请登录查看详情)
+                    </span>
+                    {% else %}
+                    <span class="text-muted small">拍卖尚未开启</span>
+                    {% endif %}
+                    {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- 分页 -->
+<nav aria-label="拍品分页">
+    <ul class="pagination justify-content-center mt-3">
+
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page=1">&laquo; 首页</a></li>
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">上一页</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">&laquo; 首页</span></li>
+        <li class="page-item disabled"><span class="page-link">上一页</span></li>
+        {% endif %}
+
+        <li class="page-item active">
+            <span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }} 页</span>
+        </li>
+
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">下一页</a></li>
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">尾页 &raquo;</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">下一页</span></li>
+        <li class="page-item disabled"><span class="page-link">尾页 &raquo;</span></li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endif %}
+{% endblock %}
